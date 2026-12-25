@@ -1,7 +1,7 @@
 # TicTacToe
 This is 2 player Tic Tac Toe that was buily using tkinter
 
-![Game Screenshot](screenshots/gameplay.png)
+![Game Screenshot](gameplay.png)
 
 ## how to play
 - look at whose turn it is
@@ -22,10 +22,10 @@ TicTacToe/
 ├── main.py
 ├── tictactoe.py
 ├── README.md
+├── gameplay.png
 ├── sprites/
 │   ├── o.png
 │   ├── x.png
-└── screenshots/
 ```
 7. go into the tic tac toe folder
 8. run `python main.py`
