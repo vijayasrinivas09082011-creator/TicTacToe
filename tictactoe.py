@@ -53,5 +53,12 @@ class TicTacToe:
         return True
 
     def reset_game(self):
-        self.__init__()
+        self.board = [ 
+            [0 for _ in range(3)] for _ in range(3)
+        ]
+        self.row_sums = [0 for _ in range(3)]
+        self.col_sums = [0 for _ in range(3)]
+        self.diag_sums = 0
+        self.oppo_diag_sums = 0
+        self.player_turn = 1 
 

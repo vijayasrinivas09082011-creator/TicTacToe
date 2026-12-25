@@ -85,9 +85,9 @@ class Game:
             self.buttons.append(btn)
 
     def play_turn(self, index, row, col):
-        self.set_square_image(index, self.images[self.game.player_dict[self.game.player_turn]])
         self.game.play_turn(row, col)
-        self.status_label.config(text=f"Player {self.game.player_dict[self.game.player_turn].upper()}'s Turn")
+        self.set_square_image(index, self.images[self.game.player_dict[self.game.player_turn]])
+        self.status_label.config(text=f"Player {self.game.player_dict[self.game.player_turn * -1].upper()}'s Turn")
         print(self.game.check_game_over())
 
     def _build_controls(self):
