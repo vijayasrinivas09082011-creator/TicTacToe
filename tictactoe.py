@@ -27,14 +27,14 @@ class TicTacToe:
 
     def check_winner(self):
         if self.diag_sums == 3 or self.oppo_diag_sums == 3:
-            return "X"
-        elif self.oppo_diag_sums == -3 or self.diag_sums == -3:
             return "O"
+        if self.oppo_diag_sums == -3 or self.diag_sums == -3:
+            return "X"
         for i in range(3):
             if self.row_sums[i] == 3 or self.col_sums[i] == 3:
-                return "X"
-            elif self.row_sums[i] == -3 or self.col_sums[i] == -3:
                 return "O"
+            elif self.row_sums[i] == -3 or self.col_sums[i] == -3:
+                return "X"
         return None # means board is full
 
     def play_turn(self, row, col):
