@@ -114,6 +114,7 @@ class Game:
         for btn in self.buttons:
             btn.config(state="normal")
             btn.config(image=self.images["spacer"], state="normal")
+            self.game.reset_game()
 
 
 if __name__ == "__main__":
