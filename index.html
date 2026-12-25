@@ -175,7 +175,7 @@
 
       cells[index] = currentPlayer;
       const img = document.createElement("img");
-      img.src = currentPlayer === "X" ? "./sprites/x.png" : "./sprites/o.png";
+      img.src = currentPlayer === "X" ? "x.png" : "o.png";
       img.alt = currentPlayer;
       buttons[index].replaceChildren(img);
       buttons[index].disabled = true;
