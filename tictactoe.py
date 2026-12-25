@@ -10,17 +10,20 @@ class TicTacToe:
         self.oppo_diag_sums = 0
         self.player_turn = 1 # 1 = player 1(X), -1 = player 2(O)
         self.player_dict = {
-            "X":1,
-            "O": -1,
-            1:"X",
-            -1: "O"
+            "x":1,
+            "o": -1,
+            1:"x",
+            -1: "o"
         }
 
     def check_game_over(self):
+        if self.check_winner() != None:
+            return True
         for i in range(3):
-            if abs(self.row_sums[i]) == 3 or abs(self.col_sums[i] == 3):
-                return True
-        return abs(self.diag_sums) == 3 or abs(self.oppo_diag_sums == 3)
+            for j in range(3):
+                if self.board[i][j] == 0:
+                    return False
+        return True
 
     def check_winner(self):
         if self.diag_sums == 3 or self.oppo_diag_sums == 3:
@@ -49,25 +52,6 @@ class TicTacToe:
         self.player_turn *= -1 # switches the player
         return True
 
-    def print_board(self):
-        for i in range(3):
-            for j in range(3):
-                print(self.board[i][j], end=" ")
-            print()
+    def reset_game(self):
+        self.__init__()
 
-
-def main():
-    game = TicTacToe()
-    while True:
-        game.print_board()
-        row = int(input("Enter row: "))
-        col = int(input("Enter col: "))
-        game.play_turn(row, col)
-        print("New Turn")
-
-        if game.check_game_over():
-            break
-
-
-if __name__ == "__main__":
-    main()
