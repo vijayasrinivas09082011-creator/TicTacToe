@@ -68,4 +68,6 @@ def main():
         if game.check_game_over():
             break
 
-main()
+
+if __name__ == "__main__":
+    main()
