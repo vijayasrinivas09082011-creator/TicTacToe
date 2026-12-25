@@ -58,30 +58,29 @@ class Game:
         self.status_label.grid(row=1, column=0, columnspan=3)
 
     def _build_board(self):
-        """Create the 3x3 grid of square boxes with clear borders."""
+        """Create the 3x3 grid of square buttons with clear borders."""
         board_frame = tk.Frame(self.root, bg="#333333", padx=3, pady=3)
         board_frame.grid(row=2, column=0, columnspan=3, padx=20, pady=10)
 
+        # 1x1 spacer tells Tkinter to interpret button width/height in pixels
+        spacer = tk.PhotoImage(width=1, height=1)
+        self.images["spacer"] = spacer
+
         for i in range(9):
-            row,col = i // 3, i % 3 
-            cell_frame = tk.Frame(
-                board_frame,
-                width=self.cell_size,
-                height=self.cell_size,
-                bg="#333333",
-            )
-            cell_frame.grid(row=row, column=col, padx=2, pady=2)
-            cell_frame.pack_propagate(False)
+            row, col = divmod(i, 3)
 
             btn = tk.Button(
-                cell_frame,
+                board_frame,
+                image=self.images["spacer"],
+                width=self.cell_size,
+                height=self.cell_size,
                 bg="#f5f5dc",
                 activebackground="#e8e8cc",
                 relief="solid",
                 bd=2,
-                command = lambda index = i: self.play_turn(index, index//3, index %3)
+                command=lambda idx=i, r=row, c=col: self.play_turn(idx, r, c),
             )
-            btn.pack(fill="both", expand=True)
+            btn.grid(row=row, column=col, padx=2, pady=2)
             self.buttons.append(btn)
 
     def play_turn(self, index, row, col):
@@ -114,7 +113,7 @@ class Game:
         """Clear square images and re-enable all grid buttons."""
         for btn in self.buttons:
             btn.config(state="normal")
-            btn.config(image="", state="normal")
+            btn.config(image=self.images["spacer"], state="normal")
 
 
 if __name__ == "__main__":
