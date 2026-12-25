@@ -11,7 +11,7 @@ This is 2 player Tic Tac Toe that was buily using tkinter
 ## Disclaimer
 Building the graphics was hard so it might not be the best
 
-##Development
+## Development
 1. Make sure python and git are installed
 2. Go to your terminal
 3. Go to the folder you want to open this in (like Desktop for example)
